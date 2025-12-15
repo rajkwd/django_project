@@ -1,0 +1,173 @@
+{% extends 'base.html' %}
+
+{% load static %}
+ {% block body %}
+
+  <!-- car section -->
+
+  <section class="car_section layout_padding">
+    <div class="container">
+      <div class="heading_container">
+        <h2>
+          Better Way For Find Your Favourite Cars
+        </h2>
+        <p>
+          It is a long established fact that a reader will be distracted by the readable
+        </p>
+      </div>
+      <div class="car_container">
+        <div class="box">
+          <div class="img-box">
+            <img src="{% static 'images/c-1.png'%}" alt="">
+          </div>
+          <div class="detail-box">
+            <h5>
+              Choose Your Car
+            </h5>
+            <p>
+              It is a long established fact that a reader will be distracted by the readable content of a page when
+            </p>
+            <a href="">
+              Read More
+            </a>
+          </div>
+        </div>
+        <div class="box">
+          <div class="img-box">
+            <img src="{% static 'images/c-2.png'%}" alt="">
+          </div>
+          <div class="detail-box">
+            <h5>
+              Get Your Car
+            </h5>
+            <p>
+              It is a long established fact that a reader will be distracted by the readable content of a page when
+            </p>
+            <a href="">
+              Read More
+            </a>
+          </div>
+        </div>
+        <div class="box">
+          <div class="img-box">
+            <img src="{% static 'images/c-3.png'%}" alt="">
+          </div>
+          <div class="detail-box">
+            <h5>
+              Contact Your Dealer
+            </h5>
+            <p>
+              It is a long established fact that a reader will be distracted by the readable content of a page when
+            </p>
+            <a href="">
+              Read More
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- end car section -->
+
+
+  <!-- best section -->
+
+  <section class="best_section">
+    <div class="container">
+      <div class="book_now">
+        <div class="detail-box">
+          <h2>
+            Our Best Cars
+          </h2>
+          <p>
+            It is a long established fact that a reader will be distracted by the
+          </p>
+        </div>
+        <div class="btn-box">
+          <a href="{% url 'car' %}">
+            Book Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- end best section -->
+
+  <!-- rent section -->
+
+  <section class="rent_section layout_padding">
+    <div class="container">
+      <div class="heading_container mb-4">
+        <h2>Available Cars</h2>
+        <form method="get" action="{% url 'car' %}" class="mt-3">
+          <div class="form-row">
+            <div class="col-md-8">
+              <input type="text" name="search" class="form-control" placeholder="Search by name, brand, or model..." value="{{ search_query }}">
+            </div>
+            <div class="col-md-4">
+              <button type="submit" class="btn btn-primary">Search</button><br><br>
+             <a href="{% url 'car' %}" class="btn btn-secondary">Clear</a>
+            </div>
+          </div>
+        </form>
+      </div>
+      {% if cars %}
+      <div class="rent_container">
+        {% for car in cars %}
+        <div class="box">
+          <div class="img-box">
+            {% if car.image %}
+              <img src="{{ car.image.url }}" alt="{{ car.name }}">
+            {% else %}
+              <img src="{% static 'images/r-1.png'%}" alt="{{ car.name }}">
+            {% endif %}
+          </div>
+          <div class="detail-box p-3">
+            <h5>{{ car.name }}</h5>
+            <p><strong>Brand:</strong> {{ car.brand }}</p>
+            <p><strong>Model:</strong> {{ car.model }}</p>
+            <p><strong>Year:</strong> {{ car.year }}</p>
+            <p>{{ car.description|truncatewords:20 }}</p>
+          </div>
+          <div class="price">
+            <a href="{% url 'book_car' car.id %}">
+              Rent ${{ car.price_per_day }}/day
+            </a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="alert alert-info">
+        <p>No cars available at the moment. Please check back later.</p>
+      </div>
+      {% endif %}
+    </div>
+  </section>
+
+
+  <!-- end rent section -->
+
+  <!-- footer section -->
+  <footer class="container-fluid footer_section">
+    <p>
+      Copyright &copy; 2020 All Rights Reserved. Design by
+      <a href="https://html.design/">Free Html Templates</a> Distributed by <a href="https://themewagon.com">ThemeWagon</a>
+    </p>
+  </footer>
+  <!-- footer section -->
+
+  <script src="{% static 'js/jquery-3.4.1.min.js'%}"></script>
+  <script src="{% static 'js/bootstrap.js'%}"></script>
+  <script src="{% static 'https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js'%}">
+  </script>
+  <script src="{% static 'js/custom.js'%}"></script>
+
+</body>
+
+</html>
+
+
+ {% endblock body %}

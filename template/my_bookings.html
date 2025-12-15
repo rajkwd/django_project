@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body %}
+
+<!-- bookings section -->
+<section class="book_section layout_padding">
+  <div class="container">
+    <div class="heading_container">
+      <h2>My Bookings</h2>
+    </div>
+    
+    {% if bookings %}
+    <div class="table-responsive mt-4">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Booking ID</th>
+            <th>Car</th>
+            <th>Pick-up Location</th>
+            <th>Drop Location</th>
+            <th>Pick-up Date</th>
+            <th>Return Date</th>
+            <th>Total Price</th>
+            <th>Status</th>
+            <th>Created At</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for booking in bookings %}
+          <tr>
+            <td>#{{ booking.id }}</td>
+            <td>{{ booking.car.name }}<br><small>{{ booking.car.brand }} {{ booking.car.model }}</small></td>
+            <td>{{ booking.pick_up_location }}</td>
+            <td>{{ booking.drop_location }}</td>
+            <td>{{ booking.pick_up_date }}</td>
+            <td>{{ booking.return_date }}</td>
+            <td>${{ booking.total_price }}</td>
+            <td>
+              <span class="badge badge-{% if booking.status == 'confirmed' %}success{% elif booking.status == 'pending' %}warning{% elif booking.status == 'completed' %}info{% else %}danger{% endif %}">
+                {{ booking.get_status_display }}
+              </span>
+            </td>
+            <td>{{ booking.created_at|date:"M d, Y" }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="alert alert-info mt-4">
+      <p>You don't have any bookings yet. <a href="{% url 'car' %}">Browse cars</a> to make a booking.</p>
+    </div>
+    {% endif %}
+    
+    <div class="mt-4">
+      <a href="{% url 'car' %}" class="btn btn-primary">Browse More Cars</a>
+      <a href="{% url 'index' %}" class="btn btn-secondary">Back to Home</a>
+    </div>
+  </div>
+</section>
+<!-- end bookings section -->
+
+{% endblock body %}
+

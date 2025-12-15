@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body %}
+
+<!-- book section -->
+<section class="book_section layout_padding">
+  <div class="container">
+    <div class="heading_container">
+      <h2>Book Your Car</h2>
+    </div>
+    <div class="row">
+      <div class="col-md-6">
+        <div class="form_container">
+          <h3>{{ car.name }}</h3>
+          <p><strong>Brand:</strong> {{ car.brand }}</p>
+          <p><strong>Model:</strong> {{ car.model }}</p>
+          <p><strong>Year:</strong> {{ car.year }}</p>
+          <p><strong>Price per day:</strong> ${{ car.price_per_day }}</p>
+          <p>{{ car.description }}</p>
+          {% if car.image %}
+            <img src="{{ car.image.url }}" alt="{{ car.name }}" class="img-fluid mt-3">
+          {% endif %}
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="form_container">
+          <form method="POST" action="{% url 'book_car' car.id %}">
+            {% csrf_token %}
+            <div class="form-group">
+              <label for="pick_up_location">Pick Up Location</label>
+              <input type="text" class="form-control" id="pick_up_location" name="pick_up_location" placeholder="Enter pick-up location" required>
+            </div>
+            <div class="form-group">
+              <label for="drop_location">Drop Location</label>
+              <input type="text" class="form-control" id="drop_location" name="drop_location" placeholder="Enter drop location" required>
+            </div>
+            <div class="form-group">
+              <label for="pick_up_date">Pick Up Date</label>
+              <input type="date" class="form-control" id="pick_up_date" name="pick_up_date" required>
+            </div>
+            <div class="form-group">
+              <label for="return_date">Return Date</label>
+              <input type="date" class="form-control" id="return_date" name="return_date" required>
+            </div>
+            <div class="d-flex justify-content-center mt-4">
+              <button type="submit" class="btn btn-primary">Book Now</button>
+              <a href="{% url 'car' %}" class="btn btn-secondary ml-2">Cancel</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- end book section -->
+
+<script>
+  // Set minimum date to today
+  var today = new Date().toISOString().split('T')[0];
+  document.getElementById('pick_up_date').setAttribute('min', today);
+  document.getElementById('return_date').setAttribute('min', today);
+  
+  // Update return date minimum when pick-up date changes
+  document.getElementById('pick_up_date').addEventListener('change', function() {
+    document.getElementById('return_date').setAttribute('min', this.value);
+  });
+</script>
+
+{% endblock body %}
+

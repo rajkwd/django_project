@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+
+{% load static %}
+ {% block body %}
+
+
+  <!-- contact section -->
+
+  <section class="contact_section layout_padding">
+    <div class="container">
+      <div class="heading_container">
+        <h2>
+          LOGIN PAGE
+        </h2>
+      </div>
+      <div class="row">
+        <div class="col-md-8 mx-auto">
+          <div class="form_container">
+            <form action="/login/" method="post">
+                {% csrf_token %}
+
+              <div class="form-row">
+                <div class="form-group col-md-6">
+                  <input type="text" class="form-control" id="inputName4" name="uname" placeholder="user name" required>
+                </div>
+                <div class="form-group col-md-6">
+                  <input type="password" class="form-control" id="inputSubject4" name="Pass1" placeholder="password" required>
+                </div>
+              </div>
+              <!-- <div class="form-row">
+                <div class="form-group col">
+                  <input type="email" class="form-control" id="inputEmail4" placeholder="Email id">
+                </div>
+              </div> -->
+              <!-- <div class="form-group">
+                <input type="password" class="form-control" id="inputMessage" placeholder="Password">
+              </div> -->
+
+                <h5>Don't have Login? <a href="{% url 'register' %}">Click Here</a></h5>
+
+              <div class="d-flex justify-content-center"><center>
+                <button type="submit" class="theme-btm btm-style-one"><spam class="text">Login</spam></button></center>
+<!--  
+              <h5>Don't have Login, <a href="/register/">Clich Here</a></h5> -->
+                
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="contact_items">
+
+        <a href="">
+          <div class="img-box">
+            <img src="{% static 'images/location.png'%}" alt="">
+          </div>
+          <h6>
+            Loram Ipusum ari
+            lo elisant na
+          </h6>
+        </a>
+        <a href="">
+          <div class="img-box">
+            <img src="{% static 'images/call.png'%}" alt="">
+          </div>
+          <h6>
+            (+12 1234456789)
+          </h6>
+        </a>
+        <a href="">
+          <div class="img-box">
+            <img src="{% static 'images/mail.png'%}" alt="">
+          </div>
+          <h6>
+            demo@gmail.com
+          </h6>
+        </a>
+
+      </div>
+      <div class="social_container">
+        <div class="social-box">
+          <div>
+            <a href="">
+              <img src="{% static 'images/fb.png'%}" alt="">
+            </a>
+          </div>
+          <div>
+            <a href="">
+              <img src="{% static 'images/twitter.png'%}" alt="">
+            </a>
+          </div>
+          <div>
+            <a href="">
+              <img src="{% static 'images/linkedin.png'%}" alt="">
+            </a>
+          </div>
+          <div>
+            <a href="">
+              <img src="{% static 'images/insta.png'%}" alt="">
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- end contact section -->
+
+  {% endblock body %}
